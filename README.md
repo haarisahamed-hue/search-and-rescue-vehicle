@@ -1,10 +1,18 @@
-A rebuilt version of my sensor-based rescue car, designed to help
-locate people trapped during disasters.
+# Search and Rescue Vehicle
 
-Components
-Arduino Uno, HC-SR04 ultrasonic, PIR, gas sensor, L298N, Bluetooth
+A rebuilt version of my sensor-based rescue car, designed to help locate people trapped during disasters.
 
-Features
- 1.Remote commands: Front,Back,Left,Right,Side.
- 2.Stops moving forward near obstacles
- 3.Reports distance, motion and gas level
+## Components
+
+- Arduino Uno
+- HC-SR04 ultrasonic sensor
+- PIR motion sensor
+- Gas sensor
+- L298N motor driver
+- Bluetooth module
+
+## Features
+
+- Remote commands: Forward, Back, Left, Right, Stop
+- Stops moving forward near obstacles
+- Reports distance, motion and gas level
