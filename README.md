@@ -1,15 +1,14 @@
-// Search and Rescue Vehicle (rebuilt version)
 #include <SoftwareSerial.h>
 
-SoftwareSerial bluetooth(2, 3);   // RX, TX
+SoftwareSerial bluetooth(2, 3);  
 
 const int PIR = 4;
-const int IN1 = 5, IN2 = 6, IN3 = 7, IN4 = 8;  // L298N
+const int IN1 = 5, IN2 = 6, IN3 = 7, IN4 = 8;  
 const int TRIG = 9, ECHO = 10;
 const int GAS = A0;
 
 const int SAFE_CM = 20;
-const int GAS_LIMIT = 400;        // adjust after testing
+const int GAS_LIMIT = 400;        
 
 char command = 'S';
 unsigned long lastReport = 0;
@@ -28,7 +27,7 @@ float readDistance() {
   delayMicroseconds(10);
   digitalWrite(TRIG, LOW);
   long duration = pulseIn(ECHO, HIGH, 30000);
-  if (duration == 0) return 999;  // no echo
+  if (duration == 0) return 999; 
   return duration * 0.0343 / 2;
 }
 
@@ -49,7 +48,7 @@ void setup() {
 
 void loop() {
   readCommand(bluetooth);
-  readCommand(Serial);            // for testing over USB
+  readCommand(Serial);           
 
   float distance = readDistance();
   if (command == 'F' && distance < SAFE_CM) command = 'S';
